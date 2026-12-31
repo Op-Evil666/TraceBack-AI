@@ -1,3 +1,4 @@
+
 import AppError from "../utils/appError.js";
 
 const authorizeAIService = (req, res, next) => {
@@ -6,6 +7,8 @@ const authorizeAIService = (req, res, next) => {
     if (!apiKey || apiKey !== process.env.AI_REPORT_API_KEY) {
         return next(new AppError("Unauthorized AI service", 401));
     }
+
+    req.isAIService = true;
 
     next();
 };

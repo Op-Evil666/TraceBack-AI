@@ -21,6 +21,7 @@ import BrowseFoundItems from "./pages/BrowseFoundItems";
 import ReportDetails from "./pages/ReportDetails";
 import ComplaintDetails from "./pages/ComplaintDetails";
 import About from "./pages/About";
+import AdminDashboard from "./pages/admin/AdminDashboard";
 
 function App() {
   return (
@@ -36,7 +37,7 @@ function App() {
         <Route path="/about" element={<About />} />
 
         {/* Protected routes */}
-        <Route element={<ProtectedRoute />}>
+        <Route element={<ProtectedRoute allowedRole="user" />}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/my-reports" element={<MyReports />} />
@@ -48,6 +49,10 @@ function App() {
           <Route path="/browse-found" element={<BrowseFoundItems />} />
           <Route path="/reports/:id" element={<ReportDetails />} />
           <Route path="/complaints/:id" element={<ComplaintDetails />} />
+        </Route>
+
+        <Route element={<ProtectedRoute allowedRole="admin" />}>
+          <Route path="/admin" element={<AdminDashboard />} />
         </Route>
 
         {/* Fallback */}

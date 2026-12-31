@@ -16,12 +16,14 @@ import getMyComplaints from '../controllers/getMyComplaints.js';
 import updateComplaint from "../controllers/updateComplaint.js";
 import updateComplaintStatus from "../controllers/updateComplaintStatus.js";
 import deleteComplaint from "../controllers/deleteComplaint.js";
+import getMatchingCandidates from "../controllers/getMatchingCandidates.js";
 
 const router = express.Router();
 
 router.post("/", authenticate, upload.single("image"), validate(createComplaintSchema, "body"), createComplaint);
 router.get("/", authenticate, validate(paginationSchema, "query"), getAllComplaints);
 router.get("/my-complaints", authenticate, validate(paginationSchema, "query"), getMyComplaints);
+router.get("/internal/matching/candidates", authorizeAIService, getMatchingCandidates);
 router.get("/:id", authenticate, validate(complaintIdSchema, "params"), getSpecificComplaint);
 router.patch("/:id", authenticate, validate(complaintIdSchema, "params"), upload.single("image"), validate(updateComplaintSchema, "body"), authorizeComplaintMiddleware, updateComplaint);
 router.patch("/:id/ai-match", authorizeAIService, validate(complaintIdSchema, "params"), validate(statusSchema, "body"), updateComplaintStatus);

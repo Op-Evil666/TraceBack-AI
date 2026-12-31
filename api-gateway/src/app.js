@@ -18,6 +18,18 @@ app.use(cors({
     })
 );
 
+app.use((req, res, next) => {
+    if (req.originalUrl.includes("notifications")) {
+        console.log("REQUEST ORIGIN:", req.headers.origin);
+        console.log(
+            "CORS RESPONSE HEADER:",
+            res.getHeader("Access-Control-Allow-Origin")
+        );
+    }
+
+    next();
+});
+
 app.use(morgan(process.env.NODE_ENV === "production" ? "combined" : "dev"));
 
 app.get("/", (req, res) =>{

@@ -13,7 +13,7 @@ router.use("/users", createProxyMiddleware({
     target: services.user,
     pathRewrite: (path, req) => {
         // 'path' is what remains after Express strips '/users'.
-        // If someone visits http://localhost:8000/api/v1/users (or /users/), path will be '/' or ''
+        // If someone visits http://localhost:8001/api/v1/users (or /users/), path will be '/' or ''
         if (path === '/' || path === '' || path === '/health') {
             // Rewrite the base route to your user-service's actual health/status endpoint
             return '/health'; // Change this to match your user-service's health route (e.g., '/api/v1/health')
@@ -37,7 +37,7 @@ router.use("/reports", createProxyMiddleware({
     target: services.report,
     pathRewrite: (path, req) => {
         // 'path' is what remains after Express strips '/reports'.
-        // If someone visits http://localhost:8000/api/v1/reports (or /reports/), path will be '/' or ''
+        // If someone visits http://localhost:8002/api/v1/reports (or /reports/), path will be '/' or ''
         if (path === '/health') {
             // Rewrite the base route to your report-service's actual health/status endpoint
             return '/health'; // Change this to match your report-service's health route (e.g., '/api/v1/health')
@@ -53,7 +53,7 @@ router.use("/complaints", createProxyMiddleware({
     target: services.complaint,
     pathRewrite: (path, req) => {
         // 'path' is what remains after Express strips '/complaints'.
-        // If someone visits http://localhost:8000/api/v1/complaints (or /complaints/), path will be '/' or ''
+        // If someone visits http://localhost:8003/api/v1/complaints (or /complaints/), path will be '/' or ''
         if (path === '/health') {
             // Rewrite the base route to your complaint-service's actual health/status endpoint
             return '/health'; // Change this to match your complaint-service's health route (e.g., '/api/v1/health')
@@ -69,7 +69,7 @@ router.use("/notifications", createProxyMiddleware({
     target: services.notification,
     pathRewrite: (path, req) => {
         // 'path' is what remains after Express strips '/notifications'.
-        // If someone visits http://localhost:8000/api/v1/notifications (or /notifications/), path will be '/' or ''
+        // If someone visits http://localhost:8004/api/v1/notifications (or /notifications/), path will be '/' or ''
         if (path === '/health') {
             // Rewrite the base route to your notification-service's actual health/status endpoint
             return '/health'; // Change this to match your notification-service's health route (e.g., '/api/v1/health')

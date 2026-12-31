@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 
 const internalAuth = (req, res, next) => {
   const providedKey = req.get("x-internal-api-key");
-  const expectedKey = process.env.INTERNAL_API_KEY;
+  const expectedKey = process.env.AI_NOTIFICATION_API_KEY;
 
   if (!providedKey || !expectedKey) {
     return res.status(401).json({

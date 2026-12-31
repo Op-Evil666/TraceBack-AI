@@ -4,12 +4,26 @@ import { api } from "./api";
 // Get notifications for the logged-in user
 const getNotifications = async (params = {}) => {
   const response = await api.get("/notifications", { params });
+
+  console.log("NOTIFICATION RESPONSE:", {
+    status: response.status,
+    data: response.data,
+    headers: response.headers,
+  });
+
   return response.data;
 };
 
 // Get unread notification count
 const getUnreadCount = async () => {
   const response = await api.get("/notifications/unread-count");
+
+  console.log("UNREAD COUNT RESPONSE:", {
+    status: response.status,
+    data: response.data,
+    headers: response.headers,
+  });
+
   return response.data;
 };
 

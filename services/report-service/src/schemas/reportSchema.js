@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const createReportSchema = z.strictObject({
+export const createReportSchema = z.object({
     title: z.string()
         .trim()
         .min(3, "Title must contain at least 3 characters")

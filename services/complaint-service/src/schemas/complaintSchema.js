@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const createComplaintSchema = z.strictObject({
+export const createComplaintSchema = z.object({
     title: z.string()
         .trim()
         .min(3, "Title must contain at least 3 characters")

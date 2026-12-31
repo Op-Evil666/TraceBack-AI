@@ -27,8 +27,13 @@ const handleSubmit = async (e) => {
   e.preventDefault();
 
   try {
-    await login(formData);
-    navigate("/dashboard");
+    const loggedInUser = await login(formData);
+
+    if (loggedInUser.role === "admin") {
+      navigate("/admin", { replace: true });
+    } else {
+      navigate("/dashboard", { replace: true });
+    }
   } catch (error) {
     console.error(
       error.response?.data?.message || error.message

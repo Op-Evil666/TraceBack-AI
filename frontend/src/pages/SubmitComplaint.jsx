@@ -115,7 +115,7 @@ function SubmitComplaint() {
       Object.entries(formData).forEach(([key, value]) => {
         payload.append(
           key,
-          key === "lostDost"
+          key === "lostDate"
             ? new Date(value).toISOString()
             : value.trim()
         );

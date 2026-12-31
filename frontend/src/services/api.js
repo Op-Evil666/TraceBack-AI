@@ -3,11 +3,8 @@ import axios from "axios";
 const BASE_URL = `${import.meta.env.VITE_API_GATEWAY_URL}`;
 
 export const api = axios.create({
-  baseURL: BASE_URL,
-  withCredentials: true,
-  headers: {
-    "Content-Type": "application/json",
-  },
+    baseURL: BASE_URL,
+    withCredentials: true,
 });
 
 // Access token remains in memory only.

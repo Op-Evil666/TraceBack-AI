@@ -1,35 +1,36 @@
+
 import Report from "../models/reportModel.js";
 import AppError from "../utils/appError.js";
 
 const updateReportStatus = async (req, res) => {
     const { status } = req.validatedBody;
 
-    const report = await Report.findById(req.validatedParams.id);
+    // Reuse the document loaded by middleware, or fetch it.
+    const report = req.report || await Report.findById(
+        req.validatedParams.id
+    );
 
     if (!report) {
         throw new AppError("Report not found", 404);
     }
 
-    // AI Service: pending -> in_progress
-    if (
-        status === "in_progress" &&
-        report.status === "pending"
-    ) {
-        report.status = "in_progress";
+    if (req.isAIService === true) {
+        if (
+            report.status !== "pending" ||
+            status !== "in_progress"
+        ) {
+            throw new AppError("Invalid AI status transition", 400);
+        }
+    } else {
+        if (
+            report.status !== "in_progress" ||
+            !["pending", "resolved"].includes(status)
+        ) {
+            throw new AppError("Invalid admin status transition", 400);
+        }
     }
 
-    // Admin: in_progress -> resolved
-    else if (
-        status === "resolved" &&
-        report.status === "in_progress"
-    ) {
-        report.status = "resolved";
-    }
-
-    // Reject every other transition
-    else {
-        throw new AppError("Invalid report status transition", 400);
-    }
+    report.status = status;
 
     await report.save();
 

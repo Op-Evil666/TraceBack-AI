@@ -48,7 +48,31 @@ const complaintSchema = new mongoose.Schema({
         type: String,
         required: true
     }
-}]
+}],
+embedding: {
+    text: {
+        type: [Number],
+        default: undefined
+    },
+    image: {
+        type: [Number],
+        default: undefined
+    }
+},
+embeddingMetadata: {
+    textModel: {
+        type: String
+    },
+    textVersion: {
+        type: String
+    },
+    imageModel: {
+        type: String
+    },
+    imageVersion: {
+        type: String
+    }
+}
 }, { timestamps: true });
 
 export default mongoose.model("Complaint", complaintSchema);

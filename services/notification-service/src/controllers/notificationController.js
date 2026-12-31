@@ -60,42 +60,56 @@ export const createNotification = async (req, res, next) => {
 
 // Get authenticated user's notifications with pagination.
 export const getNotifications = async (req, res, next) => {
-  try {
-    const page = Math.max(1, Number.parseInt(req.query.page, 10) || 1);
-    const limit = Math.min(
-      50,
-      Math.max(1, Number.parseInt(req.query.limit, 10) || 10)
-    );
+    try {
+        const page = Math.max(
+            1,
+            Number.parseInt(req.query.page, 10) || 1
+        );
 
-    const skip = (page - 1) * limit;
+        const limit = Math.min(
+            50,
+            Math.max(1, Number.parseInt(req.query.limit, 10) || 10)
+        );
 
-    const filter = {
-      recipient: req.user.userId,
-    };
+        const skip = (page - 1) * limit;
 
-    const [notifications, total] = await Promise.all([
-      Notification.find(filter)
-        .sort({ createdAt: -1 })
-        .skip(skip)
-        .limit(limit)
-        .lean(),
+        console.log("========== NOTIFICATION DEBUG ==========");
+        console.log("Authenticated user:", req.user);
+        console.log("User ID:", req.user?.userId);
 
-      Notification.countDocuments(filter),
-    ]);
+        const filter = {
+            recipient: req.user.userId,
+        };
 
-    return res.status(200).json({
-      success: true,
-      notifications,
-      pagination: {
-        total,
-        page,
-        limit,
-        totalPages: Math.ceil(total / limit),
-      },
-    });
-  } catch (error) {
-    next(error);
-  }
+        console.log("Query filter:", filter);
+
+        const [notifications, total] = await Promise.all([
+            Notification.find(filter)
+                .sort({ createdAt: -1 })
+                .skip(skip)
+                .limit(limit)
+                .lean(),
+
+            Notification.countDocuments(filter),
+        ]);
+
+        console.log("Total notifications:", total);
+        console.log("Retrieved notifications:", notifications.length);
+        console.log("========================================");
+
+        return res.status(200).json({
+            success: true,
+            notifications,
+            pagination: {
+                total,
+                page,
+                limit,
+                totalPages: Math.ceil(total / limit),
+            },
+        });
+    } catch (error) {
+        next(error);
+    }
 };
 
 // Get unread notification count.

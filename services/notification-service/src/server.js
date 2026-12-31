@@ -3,7 +3,7 @@ dotenv.config();
 
 const { default: app } = await import("./app.js");
 const { default: connectDB } = await import("./config/db.js");
-const PORT = process.env.PORT || 8002;
+const PORT = process.env.PORT || 8004;
 
 const startServer = async () =>{
     try{

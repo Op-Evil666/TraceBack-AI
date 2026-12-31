@@ -1,35 +1,36 @@
+
 import Complaint from "../models/complaintModel.js";
 import AppError from "../utils/appError.js";
 
 const updateComplaintStatus = async (req, res) => {
     const { status } = req.validatedBody;
 
-    const complaint = await Complaint.findById(req.validatedParams.id);
+    // Reuse the document loaded by middleware, or fetch it.
+    const complaint = req.complaint || await Complaint.findById(
+        req.validatedParams.id
+    );
 
     if (!complaint) {
-        throw new AppError("Report not found", 404);
+        throw new AppError("Complaint not found", 404);
     }
 
-    // AI Service: pending -> in_progress
-    if (
-        status === "in_progress" &&
-        complaint.status === "pending"
-    ) {
-        complaint.status = "in_progress";
+    if (req.isAIService === true) {
+        if (
+            complaint.status !== "pending" ||
+            status !== "in_progress"
+        ) {
+            throw new AppError("Invalid AI status transition", 400);
+        }
+    } else {
+        if (
+            complaint.status !== "in_progress" ||
+            !["pending", "resolved"].includes(status)
+        ) {
+            throw new AppError("Invalid admin status transition", 400);
+        }
     }
 
-    // Admin: in_progress -> resolved
-    else if (
-        status === "resolved" &&
-        complaint.status === "in_progress"
-    ) {
-        complaint.status = "resolved";
-    }
-
-    // Reject every other transition
-    else {
-        throw new AppError("Invalid complaint status transition", 400);
-    }
+    complaint.status = status;
 
     await complaint.save();
 
